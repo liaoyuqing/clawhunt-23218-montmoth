@@ -1,7 +1,6 @@
 {
-  "verifier": "montmoth-blackbox",
+  "verifier": "montmoth-blackbox-v2-proposed",
   "required_speedup": 4.0,
-  "blocking": true,
   "passed": false,
   "checks": [
     {
@@ -11,27 +10,33 @@
       "blocking": true
     },
     {
+      "check": "scenario_integrity",
+      "passed": true,
+      "detail": "scenario files verified",
+      "blocking": true
+    },
+    {
       "check": "frozen_contract_intact",
       "passed": true,
-      "detail": "modified frozen files: none",
+      "detail": "missing: none; changed: none",
       "blocking": true
     },
     {
       "check": "modification_scope",
       "passed": true,
-      "detail": "violations: none; allowed: rewrite starter/src/modpow.rs, add files under starter/tests/",
+      "detail": "files outside allowed surface: missing=none changed=none added=none symlinks=none; allowed=rewrite starter/src/modpow.rs and add files under starter/tests/; modpow_present=True",
       "blocking": true
     },
     {
       "check": "build_release",
       "passed": true,
-      "detail": "cargo build --release exit=0",
+      "detail": "cargo build --release -D warnings -F unsafe_code exit=0",
       "blocking": true
     },
     {
       "check": "clippy_clean",
       "passed": true,
-      "detail": "cargo clippy -D warnings exit=0",
+      "detail": "cargo clippy --all-targets -D warnings exit=0",
       "blocking": true
     },
     {
@@ -41,21 +46,136 @@
       "blocking": true
     },
     {
+      "check": "public_tests_pass",
+      "passed": false,
+      "detail": "cargo test --release exit=101 stderr: Compiling montmoth v0.1.0 (/cand/v7_unit_modulus_returns_one/starter)\n    Finished `release` profile [optimized] target(s) in 45.96s\n     Running unittests src/lib.rs (target/release/deps/montmoth-9f7e8b99ddcc77e2)\n     Running unittests src/bin/montmoth-baseline-cli.rs (target/release/deps/montmoth_baseline_cli-2f50b8593da7cde7)\n     Running unittests src/bin/montmoth-cli.rs (target/release/deps/montmoth_cli-19426ab4d470ed10)\n     Running tests/public_api.rs (target/release/deps/public_api-71fafc25c1ce0643)\nerror: test failed, to rerun pass `--test public_api`",
+      "blocking": true
+    },
+    {
+      "check": "candidate_tests_present",
+      "passed": false,
+      "detail": "9 tests listed; at least 10 for full test_quality points (fixed public suite has 9)",
+      "blocking": false,
+      "metrics": {
+        "tests_listed": 9,
+        "required": 10
+      }
+    },
+    {
       "check": "correctness_all_scenarios",
       "passed": true,
-      "detail": "52 scenarios checked, 0 failures",
-      "blocking": true
+      "detail": "52 scenarios checked, 52 passed, 0 failures",
+      "blocking": true,
+      "metrics": {
+        "checked": 52,
+        "passed": 52,
+        "failed": 0
+      }
     },
     {
       "check": "edge_cases",
       "passed": false,
-      "detail": "8 edge cases checked, 1 failures: unit_modulus: expected 0x0 but produced 1",
-      "blocking": true
+      "detail": "8 edge cases checked, 7 passed, 1 failures: unit_modulus: expected 0x0",
+      "blocking": true,
+      "metrics": {
+        "checked": 8,
+        "passed": 7
+      }
     },
     {
       "check": "performance_speedup",
       "passed": true,
-      "detail": "median throughput ratio 286.74 against a required factor of 4.00 over 4 scenarios",
+      "detail": "median per-scenario throughput ratio 257.12 against 4.00 over 18 public+hidden scenarios, 3 fresh-process rounds",
+      "blocking": true,
+      "metrics": {
+        "median_ratio": 257.1176728384927,
+        "required": 4.0,
+        "scenarios": [
+          {
+            "family": "medium_odd",
+            "median_ratio": 314.37601783453925
+          },
+          {
+            "family": "large_odd",
+            "median_ratio": 276.9539295271892
+          },
+          {
+            "family": "all_ones_base",
+            "median_ratio": 238.33937574788442
+          },
+          {
+            "family": "near_power_of_two",
+            "median_ratio": 208.15872415134595
+          },
+          {
+            "family": "medium_odd",
+            "median_ratio": 377.32659289904433
+          },
+          {
+            "family": "large_odd",
+            "median_ratio": 252.45740866854698
+          },
+          {
+            "family": "all_ones_base",
+            "median_ratio": 211.28442436159025
+          },
+          {
+            "family": "near_power_of_two",
+            "median_ratio": 194.40094958713806
+          },
+          {
+            "family": "medium_odd",
+            "median_ratio": 328.4576416993096
+          },
+          {
+            "family": "large_odd",
+            "median_ratio": 282.3550657106707
+          },
+          {
+            "family": "all_ones_base",
+            "median_ratio": 209.08478702519952
+          },
+          {
+            "family": "near_power_of_two",
+            "median_ratio": 213.16503642573525
+          },
+          {
+            "family": "medium_odd",
+            "median_ratio": 400.977114670414
+          },
+          {
+            "family": "large_odd",
+            "median_ratio": 261.77793700843836
+          },
+          {
+            "family": "all_ones_base",
+            "median_ratio": 230.47596635676362
+          },
+          {
+            "family": "near_power_of_two",
+            "median_ratio": 245.72860224473575
+          },
+          {
+            "family": "medium_odd",
+            "median_ratio": 450.1745120984485
+          },
+          {
+            "family": "large_odd",
+            "median_ratio": 332.886963695484
+          }
+        ]
+      }
+    },
+    {
+      "check": "bounded_memory",
+      "passed": true,
+      "detail": "3 maximum-size calls under RLIMIT_AS=268435456 bytes exit=0",
+      "blocking": true
+    },
+    {
+      "check": "unsafe_absent",
+      "passed": true,
+      "detail": "unsafe tokens: 0 across 2 candidate source files",
       "blocking": true
     },
     {
@@ -65,5 +185,5 @@
       "blocking": true
     }
   ],
-  "duration_sec": 61.011
+  "duration_sec": 224.088
 }

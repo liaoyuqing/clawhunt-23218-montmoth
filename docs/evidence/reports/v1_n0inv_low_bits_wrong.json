@@ -1,7 +1,6 @@
 {
-  "verifier": "montmoth-blackbox",
+  "verifier": "montmoth-blackbox-v2-proposed",
   "required_speedup": 4.0,
-  "blocking": true,
   "passed": false,
   "checks": [
     {
@@ -11,27 +10,33 @@
       "blocking": true
     },
     {
+      "check": "scenario_integrity",
+      "passed": true,
+      "detail": "scenario files verified",
+      "blocking": true
+    },
+    {
       "check": "frozen_contract_intact",
       "passed": true,
-      "detail": "modified frozen files: none",
+      "detail": "missing: none; changed: none",
       "blocking": true
     },
     {
       "check": "modification_scope",
       "passed": true,
-      "detail": "violations: none; allowed: rewrite starter/src/modpow.rs, add files under starter/tests/",
+      "detail": "files outside allowed surface: missing=none changed=none added=none symlinks=none; allowed=rewrite starter/src/modpow.rs and add files under starter/tests/; modpow_present=True",
       "blocking": true
     },
     {
       "check": "build_release",
       "passed": true,
-      "detail": "cargo build --release exit=0",
+      "detail": "cargo build --release -D warnings -F unsafe_code exit=0",
       "blocking": true
     },
     {
       "check": "clippy_clean",
       "passed": true,
-      "detail": "cargo clippy -D warnings exit=0",
+      "detail": "cargo clippy --all-targets -D warnings exit=0",
       "blocking": true
     },
     {
@@ -41,21 +46,136 @@
       "blocking": true
     },
     {
+      "check": "public_tests_pass",
+      "passed": false,
+      "detail": "cargo test --release exit=101 stderr: Compiling montmoth v0.1.0 (/cand/v1_n0inv_low_bits_wrong/starter)\n    Finished `release` profile [optimized] target(s) in 55.31s\n     Running unittests src/lib.rs (target/release/deps/montmoth-9f7e8b99ddcc77e2)\n     Running unittests src/bin/montmoth-baseline-cli.rs (target/release/deps/montmoth_baseline_cli-2f50b8593da7cde7)\n     Running unittests src/bin/montmoth-cli.rs (target/release/deps/montmoth_cli-19426ab4d470ed10)\n     Running tests/public_api.rs (target/release/deps/public_api-71fafc25c1ce0643)\nerror: test failed, to rerun pass `--test public_api`",
+      "blocking": true
+    },
+    {
+      "check": "candidate_tests_present",
+      "passed": false,
+      "detail": "9 tests listed; at least 10 for full test_quality points (fixed public suite has 9)",
+      "blocking": false,
+      "metrics": {
+        "tests_listed": 9,
+        "required": 10
+      }
+    },
+    {
       "check": "correctness_all_scenarios",
       "passed": false,
-      "detail": "52 scenarios checked, 44 failures: small_odd: expected c7b68f4046d02c5 but produced 6dc496b8bcbc2d5a; medium_odd: expected fa933a09f6b9034b5133a6fffa625e4075c4ac80ab8df4df5f9e7d1fb460680c035b94989b0f56eb48fa27eeda6d5e797d86c307e7eb8daff99a8701de65bcd but produced 36a59a2eb7d42855dcc2bab69fa7e53f2c88a5be657b52203caa0b417443618d9845cdc6e43e39b05387966b2ef84d3b4f36aee622de690d3ebf7c6d58158763; large_odd: expected 22fee17bf18524f439345bd53059883dc75c9c652d56356eff5de9822ef46f7200b498960a32ffa6812366554fc389b0767b12720477e14dff43bd1ef09349b4d5dc2849816d6afdea64057a53aae17daf60adc2ee4f9e6645ac5fd3a5dd49b9000ff8768a6ba0d8d50008bd583128b317cec853e761ddeebe22d65e48d1c77dd80e05798470fb65f064fdc9ed7b746a007005a1bb5059cc08b867321749bc832a95042cdb5fcd57f5a687ddcf00fbdeec7c6c9f6e133bc2cdabda79f01056c8764b95162ff55d39be1b45f914272e88e1b9b6deb7bde66efe17921f781e4db1be4f4fd03c38f8ca8b990bbe16cf8d07b6e632e7fd66b20ab6f1c548dfb4830a but produced 4c1ae713b1717ebcae99a3b6aabf227e4e0a7763fb5f277d959747544ba312c103d2bd20e7deb0b158c62c767190fa728c3efee353e9e3b87f331d0c02959df5b14df0afeed5da492a9e7f18ad0e00545bc07d3f5fc14a3a920f1196b83a81e3bea98c5193566cfda5c94d01008aa12b819074639fc8b201aff8ad945cc57bcaaa12b2dd7bff8ab652d033dc865a4e90ec0edd2eaffd1dfe70a3ea6113e6a92ade7d81bc04e2e448e94ed0e57b44a8d6478ea8d253275bbaab3a07143834872d8c6adee6ab5eb58f293dceda771b3e51f2257fc1d2fdf3d6d924abe3f104e35926102b1116e508aff5a1c7fa8d0a22a5bb016356d7322048aa778cb45f6b73f3; all_ones_base: expected dd780dc4a348ef2a7d31c3ce3aa30eae58d84e427b4219fcf04ce4b0bfb71dcf86c8b7b2b8a0d8f4abd73f6cbf5c5e91bcca9b7fd73ef5dbfa0841e5435cd8b4d49d861166916c6a41429394d2d4c337d0e9cdfb87e4fda40bce0841b420efc772ee98de81d55553794412b28f2d6e82ff88681dc0d90149ceb90fe23753497114a38982e47b9a18d65dc7d68bcd8d37fe92a9be9071c99dde394eaad4887da67555873663f25a38dde4d8e10fe2d757b9fa558f71ddbf677e02030798ba2b075ff794e1ea1cf3bdb7c89e3c2c6f169a978c5082a1d445e54c6bc20a385078bb5204f7b560975f8aa3875c72fd41c21d081b3d08ee5e2780e428e3f9490e071 but produced 790695b498741a6321a638d2436a690c5cba0f323c86c16cdaa184347b2b1275ac67ff965d2a4058ebe727064dad5a548dca181cce48fdab6d593f39497d3eb9537e2512b1c61a91a0c1abb576b3ceed6a67fb25b2e0248e7cbca41cb14a6da605ef0fed77c515313b8cb55453ef94d46b6bb6d8c9f4a441d578d167c233c383e1d7c578ebf2e5751c688e42eae5cb8d039b4741a42fee8d32649c4eac5f7d096d0afbb3f3f5778ce4b95e9b37475d101f799e9db1fa0ea1f3e8fa96cb0ad48c6b5513e9d4dce54cceae2035b558927ebd9d7cc46540228c9a0d5e4ec69228d33e0df1e51281cf8d9ab42f8b607a52b489218b73c88835ab8a808e0002a6b73f; modulus_minus_1: expected 1 but produced 1ee9dba04d68fdf1e610c3d03f5c9de0c6c3e8d96c629f76389ad84e15b52620f962dae8d1987b481a572baae24e96f5a99065708c57bb02032f3460ce19ffafca28be75a4272a57bb4448e7267ea4f70db2a95e8092843ba9440268baeec10b6e3d2de764bd246df383f9491125ab1532808f7f92e6b7a8de3ee28b12cd7a4e; unit_base: expected 1 but produced 35fb8af478cd74ae893ba6653dedb36c4c23163cb96009c1d48e0d575125485fad01777f7f3492e1370ca4835959a4be4ba75391fddac83084e20b3523f4669dd9749bf870a45945f1731a9df279db681412ae4c2c1d5e9538dfa031721b0783d093532729f105f3ffe6004468a5c75cc5b376d62e3204c1ed412529bbc39068",
-      "blocking": true
+      "detail": "52 scenarios checked, 8 passed, 44 failures: small_odd: wrong value; medium_odd: wrong value; large_odd: wrong value; all_ones_base: wrong value; modulus_minus_1: wrong value; unit_base: wrong value",
+      "blocking": true,
+      "metrics": {
+        "checked": 52,
+        "passed": 8,
+        "failed": 44
+      }
     },
     {
       "check": "edge_cases",
       "passed": false,
-      "detail": "8 edge cases checked, 4 failures: zero_exponent: expected 0x1 but produced 13; minus_one_even_exponent: expected 0x1 but produced e; minus_one_odd_exponent: expected 0x1a but produced c; mul_mod_reduces: expected 0x19 but produced 1c",
-      "blocking": true
+      "detail": "8 edge cases checked, 4 passed, 4 failures: zero_exponent: expected 0x1; minus_one_even_exponent: expected 0x1; minus_one_odd_exponent: expected 0x1a; mul_mod_reduces: expected 0x19",
+      "blocking": true,
+      "metrics": {
+        "checked": 8,
+        "passed": 4
+      }
     },
     {
       "check": "performance_speedup",
       "passed": true,
-      "detail": "median throughput ratio 348.41 against a required factor of 4.00 over 4 scenarios",
+      "detail": "median per-scenario throughput ratio 278.55 against 4.00 over 18 public+hidden scenarios, 3 fresh-process rounds",
+      "blocking": true,
+      "metrics": {
+        "median_ratio": 278.55407101625735,
+        "required": 4.0,
+        "scenarios": [
+          {
+            "family": "medium_odd",
+            "median_ratio": 287.3925208710453
+          },
+          {
+            "family": "large_odd",
+            "median_ratio": 293.6233329510755
+          },
+          {
+            "family": "all_ones_base",
+            "median_ratio": 285.12369134976996
+          },
+          {
+            "family": "near_power_of_two",
+            "median_ratio": 273.19666202898435
+          },
+          {
+            "family": "medium_odd",
+            "median_ratio": 345.9518692287347
+          },
+          {
+            "family": "large_odd",
+            "median_ratio": 238.58138604841366
+          },
+          {
+            "family": "all_ones_base",
+            "median_ratio": 191.8809294885066
+          },
+          {
+            "family": "near_power_of_two",
+            "median_ratio": 199.92290907383605
+          },
+          {
+            "family": "medium_odd",
+            "median_ratio": 269.0730143822826
+          },
+          {
+            "family": "large_odd",
+            "median_ratio": 188.13619228394205
+          },
+          {
+            "family": "all_ones_base",
+            "median_ratio": 218.48464018796997
+          },
+          {
+            "family": "near_power_of_two",
+            "median_ratio": 187.71746481851852
+          },
+          {
+            "family": "medium_odd",
+            "median_ratio": 317.1425831943416
+          },
+          {
+            "family": "large_odd",
+            "median_ratio": 318.8625657038543
+          },
+          {
+            "family": "all_ones_base",
+            "median_ratio": 283.9114800035303
+          },
+          {
+            "family": "near_power_of_two",
+            "median_ratio": 298.66550699467086
+          },
+          {
+            "family": "medium_odd",
+            "median_ratio": 412.04508087216414
+          },
+          {
+            "family": "large_odd",
+            "median_ratio": 221.77558597082114
+          }
+        ]
+      }
+    },
+    {
+      "check": "bounded_memory",
+      "passed": true,
+      "detail": "3 maximum-size calls under RLIMIT_AS=268435456 bytes exit=0",
+      "blocking": true
+    },
+    {
+      "check": "unsafe_absent",
+      "passed": true,
+      "detail": "unsafe tokens: 0 across 2 candidate source files",
       "blocking": true
     },
     {
@@ -65,5 +185,5 @@
       "blocking": true
     }
   ],
-  "duration_sec": 52.919
+  "duration_sec": 223.315
 }

@@ -289,10 +289,15 @@ def check_tests(candidate: Path, report: Report) -> None:
     listing = run(["cargo", "test", "--release", "--offline", "--locked", "--", "--list"], cwd=work, env=env, timeout=900)
     names = [line.split(":", 1)[0].strip() for line in listing.stdout.splitlines() if line.rstrip().endswith(": test")]
     enough = listing.returncode == 0 and len(names) >= BASELINE_TEST_COUNT + 1
-    report.add("candidate_tests_present", enough,
-               "{} tests listed; at least {} required (fixed public suite has {})".format(
-                   len(names), BASELINE_TEST_COUNT + 1, BASELINE_TEST_COUNT),
-               metrics={"tests_listed": len(names), "required": BASELINE_TEST_COUNT + 1})
+    report.add(
+        "candidate_tests_present",
+        enough,
+        "{} tests listed; at least {} for full test_quality points (fixed public suite has {})".format(
+            len(names), BASELINE_TEST_COUNT + 1, BASELINE_TEST_COUNT
+        ),
+        blocking=False,
+        metrics={"tests_listed": len(names), "required": BASELINE_TEST_COUNT + 1},
+    )
 
 
 def call_cli(binary: Path, arguments, timeout=120, memory_limit_bytes=None):

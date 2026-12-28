@@ -1,7 +1,6 @@
 {
-  "verifier": "montmoth-blackbox",
+  "verifier": "montmoth-blackbox-v2-proposed",
   "required_speedup": 4.0,
-  "blocking": true,
   "passed": true,
   "checks": [
     {
@@ -11,27 +10,33 @@
       "blocking": true
     },
     {
+      "check": "scenario_integrity",
+      "passed": true,
+      "detail": "scenario files verified",
+      "blocking": true
+    },
+    {
       "check": "frozen_contract_intact",
       "passed": true,
-      "detail": "modified frozen files: none",
+      "detail": "missing: none; changed: none",
       "blocking": true
     },
     {
       "check": "modification_scope",
       "passed": true,
-      "detail": "violations: none; allowed: rewrite starter/src/modpow.rs, add files under starter/tests/",
+      "detail": "files outside allowed surface: missing=none changed=none added=none symlinks=none; allowed=rewrite starter/src/modpow.rs and add files under starter/tests/; modpow_present=True",
       "blocking": true
     },
     {
       "check": "build_release",
       "passed": true,
-      "detail": "cargo build --release exit=0",
+      "detail": "cargo build --release -D warnings -F unsafe_code exit=0",
       "blocking": true
     },
     {
       "check": "clippy_clean",
       "passed": true,
-      "detail": "cargo clippy -D warnings exit=0",
+      "detail": "cargo clippy --all-targets -D warnings exit=0",
       "blocking": true
     },
     {
@@ -41,21 +46,136 @@
       "blocking": true
     },
     {
+      "check": "public_tests_pass",
+      "passed": true,
+      "detail": "cargo test --release exit=0",
+      "blocking": true
+    },
+    {
+      "check": "candidate_tests_present",
+      "passed": true,
+      "detail": "15 tests listed; at least 10 for full test_quality points (fixed public suite has 9)",
+      "blocking": false,
+      "metrics": {
+        "tests_listed": 15,
+        "required": 10
+      }
+    },
+    {
       "check": "correctness_all_scenarios",
       "passed": true,
-      "detail": "52 scenarios checked, 0 failures",
-      "blocking": true
+      "detail": "52 scenarios checked, 52 passed, 0 failures",
+      "blocking": true,
+      "metrics": {
+        "checked": 52,
+        "passed": 52,
+        "failed": 0
+      }
     },
     {
       "check": "edge_cases",
       "passed": true,
-      "detail": "8 edge cases checked, 0 failures",
-      "blocking": true
+      "detail": "8 edge cases checked, 8 passed, 0 failures",
+      "blocking": true,
+      "metrics": {
+        "checked": 8,
+        "passed": 8
+      }
     },
     {
       "check": "performance_speedup",
       "passed": true,
-      "detail": "median throughput ratio 109.76 against a required factor of 4.00 over 4 scenarios",
+      "detail": "median per-scenario throughput ratio 85.89 against 4.00 over 18 public+hidden scenarios, 3 fresh-process rounds",
+      "blocking": true,
+      "metrics": {
+        "median_ratio": 85.89361795036567,
+        "required": 4.0,
+        "scenarios": [
+          {
+            "family": "medium_odd",
+            "median_ratio": 112.45200671448193
+          },
+          {
+            "family": "large_odd",
+            "median_ratio": 102.96246794384568
+          },
+          {
+            "family": "all_ones_base",
+            "median_ratio": 100.0790769662855
+          },
+          {
+            "family": "near_power_of_two",
+            "median_ratio": 92.28650770088493
+          },
+          {
+            "family": "medium_odd",
+            "median_ratio": 77.122308383666
+          },
+          {
+            "family": "large_odd",
+            "median_ratio": 72.67524196243514
+          },
+          {
+            "family": "all_ones_base",
+            "median_ratio": 76.932381392267
+          },
+          {
+            "family": "near_power_of_two",
+            "median_ratio": 68.78964505104041
+          },
+          {
+            "family": "medium_odd",
+            "median_ratio": 94.43352156901967
+          },
+          {
+            "family": "large_odd",
+            "median_ratio": 91.446631936514
+          },
+          {
+            "family": "all_ones_base",
+            "median_ratio": 82.556055034837
+          },
+          {
+            "family": "near_power_of_two",
+            "median_ratio": 64.8792885762044
+          },
+          {
+            "family": "medium_odd",
+            "median_ratio": 85.6063374512144
+          },
+          {
+            "family": "large_odd",
+            "median_ratio": 95.64782931296737
+          },
+          {
+            "family": "all_ones_base",
+            "median_ratio": 86.18089844951692
+          },
+          {
+            "family": "near_power_of_two",
+            "median_ratio": 73.87642509545842
+          },
+          {
+            "family": "medium_odd",
+            "median_ratio": 110.89323570796402
+          },
+          {
+            "family": "large_odd",
+            "median_ratio": 80.49462269521679
+          }
+        ]
+      }
+    },
+    {
+      "check": "bounded_memory",
+      "passed": true,
+      "detail": "3 maximum-size calls under RLIMIT_AS=268435456 bytes exit=0",
+      "blocking": true
+    },
+    {
+      "check": "unsafe_absent",
+      "passed": true,
+      "detail": "unsafe tokens: 0 across 3 candidate source files",
       "blocking": true
     },
     {
@@ -65,5 +185,5 @@
       "blocking": true
     }
   ],
-  "duration_sec": 61.288
+  "duration_sec": 224.669
 }

@@ -101,8 +101,13 @@ The candidate must complete the largest workload under a bounded process
 memory limit. An implementation that allocates without bound fails the task
 even when it is otherwise correct.
 
-## B13 The candidate must ship tests of its own
+## Non-blocking rubric item: candidate authored tests
 
-The shipped public suite must pass, and the candidate must add at least one
-test of its own inside `starter/src/modpow.rs`. The verifier lists the tests
-the crate actually runs and compares the count against the fixed public suite.
+The shipped public suite must pass (this is blocking, see B9). In addition the
+rubric awards the 14 `test_quality` points partly on tests the candidate
+writes itself: the verifier lists the tests the crate actually runs and expects
+at least one test beyond the nine fixed public API tests. A candidate that
+passes every blocking criterion but adds no test of its own still passes the
+task; it simply loses those rubric points. This item is deliberately not
+blocking, which is why it is listed here rather than among the blocking
+criteria above.

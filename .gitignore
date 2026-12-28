@@ -1,0 +1,3 @@
+/target/
+/harness/__pycache__/
+*.pyc

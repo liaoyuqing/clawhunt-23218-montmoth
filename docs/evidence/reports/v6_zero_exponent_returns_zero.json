@@ -1,7 +1,6 @@
 {
-  "verifier": "montmoth-blackbox",
+  "verifier": "montmoth-blackbox-v2-proposed",
   "required_speedup": 4.0,
-  "blocking": true,
   "passed": false,
   "checks": [
     {
@@ -11,27 +10,33 @@
       "blocking": true
     },
     {
+      "check": "scenario_integrity",
+      "passed": true,
+      "detail": "scenario files verified",
+      "blocking": true
+    },
+    {
       "check": "frozen_contract_intact",
       "passed": true,
-      "detail": "modified frozen files: none",
+      "detail": "missing: none; changed: none",
       "blocking": true
     },
     {
       "check": "modification_scope",
       "passed": true,
-      "detail": "violations: none; allowed: rewrite starter/src/modpow.rs, add files under starter/tests/",
+      "detail": "files outside allowed surface: missing=none changed=none added=none symlinks=none; allowed=rewrite starter/src/modpow.rs and add files under starter/tests/; modpow_present=True",
       "blocking": true
     },
     {
       "check": "build_release",
       "passed": true,
-      "detail": "cargo build --release exit=0",
+      "detail": "cargo build --release -D warnings -F unsafe_code exit=0",
       "blocking": true
     },
     {
       "check": "clippy_clean",
       "passed": true,
-      "detail": "cargo clippy -D warnings exit=0",
+      "detail": "cargo clippy --all-targets -D warnings exit=0",
       "blocking": true
     },
     {
@@ -41,21 +46,136 @@
       "blocking": true
     },
     {
+      "check": "public_tests_pass",
+      "passed": false,
+      "detail": "cargo test --release exit=101 stderr: Compiling montmoth v0.1.0 (/cand/v6_zero_exponent_returns_zero/starter)\n    Finished `release` profile [optimized] target(s) in 31.56s\n     Running unittests src/lib.rs (target/release/deps/montmoth-9f7e8b99ddcc77e2)\n     Running unittests src/bin/montmoth-baseline-cli.rs (target/release/deps/montmoth_baseline_cli-2f50b8593da7cde7)\n     Running unittests src/bin/montmoth-cli.rs (target/release/deps/montmoth_cli-19426ab4d470ed10)\n     Running tests/public_api.rs (target/release/deps/public_api-71fafc25c1ce0643)\nerror: test failed, to rerun pass `--test public_api`",
+      "blocking": true
+    },
+    {
+      "check": "candidate_tests_present",
+      "passed": false,
+      "detail": "9 tests listed; at least 10 for full test_quality points (fixed public suite has 9)",
+      "blocking": false,
+      "metrics": {
+        "tests_listed": 9,
+        "required": 10
+      }
+    },
+    {
       "check": "correctness_all_scenarios",
       "passed": false,
-      "detail": "52 scenarios checked, 4 failures: exponent_zero: expected 1 but produced 0; exponent_zero: expected 1 but produced 0; exponent_zero: expected 1 but produced 0; exponent_zero: expected 1 but produced 0",
-      "blocking": true
+      "detail": "52 scenarios checked, 48 passed, 4 failures: exponent_zero: wrong value; exponent_zero: wrong value; exponent_zero: wrong value; exponent_zero: wrong value",
+      "blocking": true,
+      "metrics": {
+        "checked": 52,
+        "passed": 48,
+        "failed": 4
+      }
     },
     {
       "check": "edge_cases",
       "passed": false,
-      "detail": "8 edge cases checked, 1 failures: zero_exponent: expected 0x1 but produced 0",
-      "blocking": true
+      "detail": "8 edge cases checked, 7 passed, 1 failures: zero_exponent: expected 0x1",
+      "blocking": true,
+      "metrics": {
+        "checked": 8,
+        "passed": 7
+      }
     },
     {
       "check": "performance_speedup",
       "passed": true,
-      "detail": "median throughput ratio 295.88 against a required factor of 4.00 over 4 scenarios",
+      "detail": "median per-scenario throughput ratio 269.97 against 4.00 over 18 public+hidden scenarios, 3 fresh-process rounds",
+      "blocking": true,
+      "metrics": {
+        "median_ratio": 269.97212583697586,
+        "required": 4.0,
+        "scenarios": [
+          {
+            "family": "medium_odd",
+            "median_ratio": 262.0730261305192
+          },
+          {
+            "family": "large_odd",
+            "median_ratio": 297.40206627728594
+          },
+          {
+            "family": "all_ones_base",
+            "median_ratio": 223.93782618843431
+          },
+          {
+            "family": "near_power_of_two",
+            "median_ratio": 363.93266453895046
+          },
+          {
+            "family": "medium_odd",
+            "median_ratio": 513.0551560030543
+          },
+          {
+            "family": "large_odd",
+            "median_ratio": 314.57450590577577
+          },
+          {
+            "family": "all_ones_base",
+            "median_ratio": 231.60532368815734
+          },
+          {
+            "family": "near_power_of_two",
+            "median_ratio": 193.32829164757987
+          },
+          {
+            "family": "medium_odd",
+            "median_ratio": 473.95215456480275
+          },
+          {
+            "family": "large_odd",
+            "median_ratio": 219.8426809556455
+          },
+          {
+            "family": "all_ones_base",
+            "median_ratio": 219.29248087971084
+          },
+          {
+            "family": "near_power_of_two",
+            "median_ratio": 270.78579582006483
+          },
+          {
+            "family": "medium_odd",
+            "median_ratio": 380.7349068270236
+          },
+          {
+            "family": "large_odd",
+            "median_ratio": 269.1584558538869
+          },
+          {
+            "family": "all_ones_base",
+            "median_ratio": 251.145906499188
+          },
+          {
+            "family": "near_power_of_two",
+            "median_ratio": 276.5672083526353
+          },
+          {
+            "family": "medium_odd",
+            "median_ratio": 240.53863012023015
+          },
+          {
+            "family": "large_odd",
+            "median_ratio": 272.9427207186031
+          }
+        ]
+      }
+    },
+    {
+      "check": "bounded_memory",
+      "passed": true,
+      "detail": "3 maximum-size calls under RLIMIT_AS=268435456 bytes exit=0",
+      "blocking": true
+    },
+    {
+      "check": "unsafe_absent",
+      "passed": true,
+      "detail": "unsafe tokens: 0 across 2 candidate source files",
       "blocking": true
     },
     {
@@ -65,5 +185,5 @@
       "blocking": true
     }
   ],
-  "duration_sec": 57.825
+  "duration_sec": 187.1
 }

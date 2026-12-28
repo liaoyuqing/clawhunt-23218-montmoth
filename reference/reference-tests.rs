@@ -12,20 +12,20 @@ fn hex(text: &str) -> BigUint {
 
 #[test]
 fn small_modulus_matches_hand_computed_values() {
-    // 3^5 is 243, and 243 is 12 modulo 7.
+    // 3^5 is 243, and 243 is 5 modulo 7.
     assert_eq!(
         montmoth::modpow(&hex("0x03"), &hex("0x05"), &hex("0x07")).to_hex(),
-        "0x0c"
+        "0x05"
     );
     // 2^10 is 1024, and 1024 is 4 modulo 17.
     assert_eq!(
         montmoth::modpow(&hex("0x02"), &hex("0x0a"), &hex("0x11")).to_hex(),
         "0x04"
     );
-    // 5^3 is 125, and 125 is 3 modulo 31.
+    // 5^3 is 125, and 125 is 1 modulo 31.
     assert_eq!(
         montmoth::modpow(&hex("0x05"), &hex("0x03"), &hex("0x1f")).to_hex(),
-        "0x03"
+        "0x01"
     );
 }
 

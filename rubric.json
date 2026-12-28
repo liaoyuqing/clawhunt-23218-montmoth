@@ -24,7 +24,7 @@
       "id": "performance",
       "points": 26,
       "weight_group": "performance",
-      "description": "The median per-scenario throughput ratio of the candidate against the frozen baseline is at least 4.00 over the fixed public+hidden performance subset (14 medium/large scenarios).",
+      "description": "The median per-scenario throughput ratio of the candidate against the frozen baseline is at least 4.00 over the fixed public+hidden performance subset (18 public+hidden medium/large scenarios).",
       "automated": true,
       "checks": [
         "performance_speedup"
@@ -53,13 +53,13 @@
       "id": "test_quality",
       "points": 14,
       "weight_group": "test_quality",
-      "description": "The repository test suite passes, including the corrected frozen public API suite, and the candidate adds at least one passing test inside the only editable file.",
+      "description": "The repository test suite passes, including the corrected frozen public API suite, and the candidate adds at least one passing test of its own under starter/tests/ or inside starter/src/modpow.rs.",
       "automated": true,
       "checks": [
         "public_tests_pass",
         "candidate_tests_present"
       ],
-      "full_points_rule": "public_tests_pass is true and at least one test beyond the nine fixed public API tests is listed and passes.",
+      "full_points_rule": "public_tests_pass is true and at least one test beyond the nine fixed public API tests is listed and passes. This criterion is non-blocking: a candidate without added tests still passes the task but loses points here.",
       "partial_points_rule": "Eight points when public_tests_pass is true; an additional six when candidate_tests_present is also true. A failing test suite scores zero.",
       "blocking": false,
       "caveat": "Whether a candidate test meaningfully pins the fast path cannot be established by a count alone. If 'meaningful' is required, grade that sub-aspect by manual review in addition to this automated proxy."

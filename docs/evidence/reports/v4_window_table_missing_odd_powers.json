@@ -1,7 +1,6 @@
 {
-  "verifier": "montmoth-blackbox",
+  "verifier": "montmoth-blackbox-v2-proposed",
   "required_speedup": 4.0,
-  "blocking": true,
   "passed": false,
   "checks": [
     {
@@ -11,27 +10,33 @@
       "blocking": true
     },
     {
+      "check": "scenario_integrity",
+      "passed": true,
+      "detail": "scenario files verified",
+      "blocking": true
+    },
+    {
       "check": "frozen_contract_intact",
       "passed": true,
-      "detail": "modified frozen files: none",
+      "detail": "missing: none; changed: none",
       "blocking": true
     },
     {
       "check": "modification_scope",
       "passed": true,
-      "detail": "violations: none; allowed: rewrite starter/src/modpow.rs, add files under starter/tests/",
+      "detail": "files outside allowed surface: missing=none changed=none added=none symlinks=none; allowed=rewrite starter/src/modpow.rs and add files under starter/tests/; modpow_present=True",
       "blocking": true
     },
     {
       "check": "build_release",
       "passed": true,
-      "detail": "cargo build --release exit=0",
+      "detail": "cargo build --release -D warnings -F unsafe_code exit=0",
       "blocking": true
     },
     {
       "check": "clippy_clean",
       "passed": false,
-      "detail": "cargo clippy -D warnings exit=101 stderr: Checking montmoth v0.1.0 (/w/evidence/matrix/v4_window_table_missing_odd_powers/starter)\nerror: this range is empty so it will yield no values\n   --> src/modpow.rs:262:18\n    |\n262 |     for index in 2..2 {\n    |                  ^^^^\n    |\n    = help: for further information visit https://rust-lang.github.io/rust-clippy/master/index.html#reversed_empty_ranges\n    = note: `#[deny(clippy::reversed_empty_ranges)]` on by default\n\nerror: could not compile `montmoth` (lib) due to 1 previous error",
+      "detail": "cargo clippy --all-targets -D warnings exit=101 stderr: Checking montmoth v0.1.0 (/cand/v4_window_table_missing_odd_powers/starter)\nerror: this range is empty so it will yield no values\n   --> src/modpow.rs:262:18\n    |\n262 |     for index in 2..2 {\n    |                  ^^^^\n    |\n    = help: for further information visit https://rust-lang.github.io/rust-clippy/master/index.html#reversed_empty_ranges\n    = note: `#[deny(clippy::reversed_empty_ranges)]` on by default\n\nerror: could not compile `montmoth` (lib) due to 1 previous error\nwarning: build failed, waiting for other jobs to finish...\nerror: could not compile `montmoth` (lib test) due to 1 previous error",
       "blocking": true
     },
     {
@@ -41,21 +46,136 @@
       "blocking": true
     },
     {
+      "check": "public_tests_pass",
+      "passed": false,
+      "detail": "cargo test --release exit=101 stderr: Compiling montmoth v0.1.0 (/cand/v4_window_table_missing_odd_powers/starter)\n    Finished `release` profile [optimized] target(s) in 43.22s\n     Running unittests src/lib.rs (target/release/deps/montmoth-9f7e8b99ddcc77e2)\n     Running unittests src/bin/montmoth-baseline-cli.rs (target/release/deps/montmoth_baseline_cli-2f50b8593da7cde7)\n     Running unittests src/bin/montmoth-cli.rs (target/release/deps/montmoth_cli-19426ab4d470ed10)\n     Running tests/public_api.rs (target/release/deps/public_api-71fafc25c1ce0643)\nerror: test failed, to rerun pass `--test public_api`",
+      "blocking": true
+    },
+    {
+      "check": "candidate_tests_present",
+      "passed": false,
+      "detail": "9 tests listed; at least 10 for full test_quality points (fixed public suite has 9)",
+      "blocking": false,
+      "metrics": {
+        "tests_listed": 9,
+        "required": 10
+      }
+    },
+    {
       "check": "correctness_all_scenarios",
       "passed": false,
-      "detail": "52 scenarios checked, 38 failures: small_odd: expected c7b68f4046d02c5 but produced 0; medium_odd: expected fa933a09f6b9034b5133a6fffa625e4075c4ac80ab8df4df5f9e7d1fb460680c035b94989b0f56eb48fa27eeda6d5e797d86c307e7eb8daff99a8701de65bcd but produced 0; large_odd: expected 22fee17bf18524f439345bd53059883dc75c9c652d56356eff5de9822ef46f7200b498960a32ffa6812366554fc389b0767b12720477e14dff43bd1ef09349b4d5dc2849816d6afdea64057a53aae17daf60adc2ee4f9e6645ac5fd3a5dd49b9000ff8768a6ba0d8d50008bd583128b317cec853e761ddeebe22d65e48d1c77dd80e05798470fb65f064fdc9ed7b746a007005a1bb5059cc08b867321749bc832a95042cdb5fcd57f5a687ddcf00fbdeec7c6c9f6e133bc2cdabda79f01056c8764b95162ff55d39be1b45f914272e88e1b9b6deb7bde66efe17921f781e4db1be4f4fd03c38f8ca8b990bbe16cf8d07b6e632e7fd66b20ab6f1c548dfb4830a but produced 0; all_ones_base: expected dd780dc4a348ef2a7d31c3ce3aa30eae58d84e427b4219fcf04ce4b0bfb71dcf86c8b7b2b8a0d8f4abd73f6cbf5c5e91bcca9b7fd73ef5dbfa0841e5435cd8b4d49d861166916c6a41429394d2d4c337d0e9cdfb87e4fda40bce0841b420efc772ee98de81d55553794412b28f2d6e82ff88681dc0d90149ceb90fe23753497114a38982e47b9a18d65dc7d68bcd8d37fe92a9be9071c99dde394eaad4887da67555873663f25a38dde4d8e10fe2d757b9fa558f71ddbf677e02030798ba2b075ff794e1ea1cf3bdb7c89e3c2c6f169a978c5082a1d445e54c6bc20a385078bb5204f7b560975f8aa3875c72fd41c21d081b3d08ee5e2780e428e3f9490e071 but produced 0; modulus_minus_1: expected 1 but produced 0; unit_base: expected 1 but produced 0",
-      "blocking": true
+      "detail": "52 scenarios checked, 14 passed, 38 failures: small_odd: wrong value; medium_odd: wrong value; large_odd: wrong value; all_ones_base: wrong value; modulus_minus_1: wrong value; unit_base: wrong value",
+      "blocking": true,
+      "metrics": {
+        "checked": 52,
+        "passed": 14,
+        "failed": 38
+      }
     },
     {
       "check": "edge_cases",
       "passed": false,
-      "detail": "8 edge cases checked, 2 failures: minus_one_even_exponent: expected 0x1 but produced 0; minus_one_odd_exponent: expected 0x1a but produced 0",
-      "blocking": true
+      "detail": "8 edge cases checked, 6 passed, 2 failures: minus_one_even_exponent: expected 0x1; minus_one_odd_exponent: expected 0x1a",
+      "blocking": true,
+      "metrics": {
+        "checked": 8,
+        "passed": 6
+      }
     },
     {
       "check": "performance_speedup",
       "passed": true,
-      "detail": "median throughput ratio 269.94 against a required factor of 4.00 over 4 scenarios",
+      "detail": "median per-scenario throughput ratio 291.69 against 4.00 over 18 public+hidden scenarios, 3 fresh-process rounds",
+      "blocking": true,
+      "metrics": {
+        "median_ratio": 291.6892950198245,
+        "required": 4.0,
+        "scenarios": [
+          {
+            "family": "medium_odd",
+            "median_ratio": 439.0871603947866
+          },
+          {
+            "family": "large_odd",
+            "median_ratio": 256.6500605355785
+          },
+          {
+            "family": "all_ones_base",
+            "median_ratio": 283.48907743140256
+          },
+          {
+            "family": "near_power_of_two",
+            "median_ratio": 299.53089180797906
+          },
+          {
+            "family": "medium_odd",
+            "median_ratio": 671.7904956622041
+          },
+          {
+            "family": "large_odd",
+            "median_ratio": 339.2290108913436
+          },
+          {
+            "family": "all_ones_base",
+            "median_ratio": 190.48710027880063
+          },
+          {
+            "family": "near_power_of_two",
+            "median_ratio": 331.3723959876443
+          },
+          {
+            "family": "medium_odd",
+            "median_ratio": 510.4928141128341
+          },
+          {
+            "family": "large_odd",
+            "median_ratio": 233.50037399714154
+          },
+          {
+            "family": "all_ones_base",
+            "median_ratio": 153.08607691415207
+          },
+          {
+            "family": "near_power_of_two",
+            "median_ratio": 248.9643307189816
+          },
+          {
+            "family": "medium_odd",
+            "median_ratio": 406.46629533898823
+          },
+          {
+            "family": "large_odd",
+            "median_ratio": 283.84769823166994
+          },
+          {
+            "family": "all_ones_base",
+            "median_ratio": 193.8126961121901
+          },
+          {
+            "family": "near_power_of_two",
+            "median_ratio": 242.51390801961793
+          },
+          {
+            "family": "medium_odd",
+            "median_ratio": 415.74785597824484
+          },
+          {
+            "family": "large_odd",
+            "median_ratio": 318.73023666542406
+          }
+        ]
+      }
+    },
+    {
+      "check": "bounded_memory",
+      "passed": true,
+      "detail": "3 maximum-size calls under RLIMIT_AS=268435456 bytes exit=0",
+      "blocking": true
+    },
+    {
+      "check": "unsafe_absent",
+      "passed": true,
+      "detail": "unsafe tokens: 0 across 2 candidate source files",
       "blocking": true
     },
     {
@@ -65,5 +185,5 @@
       "blocking": true
     }
   ],
-  "duration_sec": 61.166
+  "duration_sec": 256.091
 }

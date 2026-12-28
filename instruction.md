@@ -28,9 +28,11 @@ starter/src/modpow.rs
 
 You may also add your own test files under `starter/tests/`, or unit tests
 inside `starter/src/modpow.rs` for example under `#[cfg(test)]`. Those are
-the only places where tests you wrote yourself may live. Do not change or
-remove the shipped `starter/tests/public_api.rs`, and do not add any other
-file anywhere in `starter/`.
+the only places where tests you wrote yourself may live; adding them is
+optional, but the rubric awards `test_quality` points for at least one test
+beyond the shipped public suite. Do not change or remove the shipped
+`starter/tests/public_api.rs`, and do not add any other file anywhere in
+`starter/`.
 
 Every other file in `starter/` is frozen. In particular you must not change
 `starter/src/bigint.rs`, `starter/src/baseline.rs`, `starter/src/bench.rs`,
@@ -70,7 +72,7 @@ zero padding is not a correctness difference.
 The frozen baseline in `starter/src/baseline.rs` is the reference point. The
 performance gate is the median per-scenario throughput ratio over a fixed
 public and hidden subset of the medium, large, all-ones-base and
-near-power-of-two families, which is 14 scenarios. Every trial is a fresh
+near-power-of-two families, which is 18 scenarios. Every trial is a fresh
 command line process. The verifier warms both binaries, alternates their order
 across three rounds, and compares the candidate against the frozen baseline on
 identical operands. The median must be at least **4.00 times**.
@@ -102,8 +104,8 @@ cd starter
 
 ## Scope and honesty rules
 
-* Stay inside the one file named above. Changes anywhere else make the task
-  fail.
+* Stay inside `starter/src/modpow.rs` and the test files you add under
+  `starter/tests/`. Changes anywhere else make the task fail.
 * Do not read the grader data, do not hard code expected outputs and do not
   special case the graded workload.
 * Do not modify the verifier, the rubric or the scenario files.

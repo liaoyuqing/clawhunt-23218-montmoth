@@ -12,20 +12,20 @@ fn hex(text: &str) -> BigUint {
 
 #[test]
 fn small_modulus_matches_hand_computed_values() {
-    // 3^5 is 243, and 243 is 12 modulo 7.
+    // 3^5 is 243, and 243 is 5 modulo 7.
     assert_eq!(
         montmoth::modpow(&hex("0x03"), &hex("0x05"), &hex("0x07")).to_hex(),
-        "0x0c"
+        "0x05"
     );
     // 2^10 is 1024, and 1024 is 4 modulo 17.
     assert_eq!(
         montmoth::modpow(&hex("0x02"), &hex("0x0a"), &hex("0x11")).to_hex(),
         "0x04"
     );
-    // 5^3 is 125, and 125 is 3 modulo 31.
+    // 5^3 is 125, and 125 is 1 modulo 31.
     assert_eq!(
         montmoth::modpow(&hex("0x05"), &hex("0x03"), &hex("0x1f")).to_hex(),
-        "0x03"
+        "0x01"
     );
 }
 
@@ -80,7 +80,15 @@ fn multiplication_agrees_with_the_frozen_baseline() {
 #[test]
 fn low_bit_exponents_agree_with_the_frozen_baseline() {
     let modulus = hex("0xfffffffffffffffeffffffffffffffff");
-    for exponent in ["0x1", "0x2", "0x3", "0x7f", "0x80", "0x80000000", "0x1000000000000000"] {
+    for exponent in [
+        "0x1",
+        "0x2",
+        "0x3",
+        "0x7f",
+        "0x80",
+        "0x80000000",
+        "0x1000000000000000",
+    ] {
         let value = hex(exponent);
         let base = hex("0x7fffffffffffffff");
         assert_eq!(
