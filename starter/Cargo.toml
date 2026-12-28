@@ -1,0 +1,22 @@
+[package]
+name = "montmoth"
+version = "0.1.0"
+edition = "2021"
+description = "MontMoth: modular exponentiation performance task starter"
+license = "MIT"
+
+[lib]
+name = "montmoth"
+path = "src/lib.rs"
+
+[[bin]]
+name = "montmoth-cli"
+path = "src/bin/montmoth-cli.rs"
+
+[dependencies]
+
+[profile.release]
+opt-level = 3
+lto = true
+codegen-units = 1
+debug = false

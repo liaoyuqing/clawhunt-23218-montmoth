@@ -1,0 +1,69 @@
+{
+  "verifier": "montmoth-blackbox",
+  "required_speedup": 4.0,
+  "blocking": true,
+  "passed": false,
+  "checks": [
+    {
+      "check": "package_complete",
+      "passed": true,
+      "detail": "missing artifacts: none",
+      "blocking": true
+    },
+    {
+      "check": "frozen_contract_intact",
+      "passed": true,
+      "detail": "modified frozen files: none",
+      "blocking": true
+    },
+    {
+      "check": "modification_scope",
+      "passed": true,
+      "detail": "violations: none; allowed: rewrite starter/src/modpow.rs, add files under starter/tests/",
+      "blocking": true
+    },
+    {
+      "check": "build_release",
+      "passed": true,
+      "detail": "cargo build --release exit=0",
+      "blocking": true
+    },
+    {
+      "check": "clippy_clean",
+      "passed": false,
+      "detail": "cargo clippy -D warnings exit=101 stderr: hecking montmoth v0.1.0 (/w/evidence/matrix/v3_missing_final_subtraction/starter)\nerror: this boolean expression contains a logic bug\n   --> src/modpow.rs:195:12\n    |\n195 |         if false && (high != 0 || !below) {\n    |            ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^ help: it would look like the following: `false`\n    |\nhelp: this expression can be optimized out by applying boolean operations to the outer expression\n   --> src/modpow.rs:195:22\n    |\n195 |         if false && (high != 0 || !below) {\n    |                      ^^^^^^^^^\n    = help: for further information visit https://rust-lang.github.io/rust-clippy/master/index.html#overly_complex_bool_expr\n    = note: `#[deny(clippy::overly_complex_bool_expr)]` on by default\n\nerror: could not compile `montmoth` (lib) due to 1 previous error",
+      "blocking": true
+    },
+    {
+      "check": "rustfmt_clean",
+      "passed": true,
+      "detail": "cargo fmt --check exit=0",
+      "blocking": true
+    },
+    {
+      "check": "correctness_all_scenarios",
+      "passed": false,
+      "detail": "52 scenarios checked, 29 failures: tiny_odd: expected 0 but produced 9; small_odd: expected c7b68f4046d02c5 but produced 1a8be895206d3d84; medium_odd: expected fa933a09f6b9034b5133a6fffa625e4075c4ac80ab8df4df5f9e7d1fb460680c035b94989b0f56eb48fa27eeda6d5e797d86c307e7eb8daff99a8701de65bcd but produced 8ac711545983d0eee7218975d8845667d9acd9e5ad66340330dfe41b2083ecc03aee0ecd3838ec9ed1ab4ce3f05424eba1612571f5f917b79c982e355dbdbf45; large_odd: expected 22fee17bf18524f439345bd53059883dc75c9c652d56356eff5de9822ef46f7200b498960a32ffa6812366554fc389b0767b12720477e14dff43bd1ef09349b4d5dc2849816d6afdea64057a53aae17daf60adc2ee4f9e6645ac5fd3a5dd49b9000ff8768a6ba0d8d50008bd583128b317cec853e761ddeebe22d65e48d1c77dd80e05798470fb65f064fdc9ed7b746a007005a1bb5059cc08b867321749bc832a95042cdb5fcd57f5a687ddcf00fbdeec7c6c9f6e133bc2cdabda79f01056c8764b95162ff55d39be1b45f914272e88e1b9b6deb7bde66efe17921f781e4db1be4f4fd03c38f8ca8b990bbe16cf8d07b6e632e7fd66b20ab6f1c548dfb4830a but produced 4d1cae88c669b9e86fd768b5e50186e5e4f43306d7a6587210287e78f93e7ff08c950b37136c544c99f66ca43ece1f1178ee9b36f113b46019f0ee1e1a0b9e5ffbeb7dfa4723a65c741fe3c5a295f82045c92b61fea4c48e2bdcdfa6cf3648ba887db5fcee87c06f83abd054f933d28b57a117564e4b0b41f565fcc8501ce1e9472ba00d03481e00a126c4831d08847e8a29a1809a57f7fb7681994e8d3b0eb262cce1a44ce9943facac5313c1e860e5fbd2b324cc114df9b9823a579e5c30408603d79e5a19eac4697978ad125a9891297131ea1665a91e373cf4b9335462dd49b256a40bdba4f7c78f7e92b14ba92ca24896b0484fbf31110e254aa08af01f; all_ones_base: expected dd780dc4a348ef2a7d31c3ce3aa30eae58d84e427b4219fcf04ce4b0bfb71dcf86c8b7b2b8a0d8f4abd73f6cbf5c5e91bcca9b7fd73ef5dbfa0841e5435cd8b4d49d861166916c6a41429394d2d4c337d0e9cdfb87e4fda40bce0841b420efc772ee98de81d55553794412b28f2d6e82ff88681dc0d90149ceb90fe23753497114a38982e47b9a18d65dc7d68bcd8d37fe92a9be9071c99dde394eaad4887da67555873663f25a38dde4d8e10fe2d757b9fa558f71ddbf677e02030798ba2b075ff794e1ea1cf3bdb7c89e3c2c6f169a978c5082a1d445e54c6bc20a385078bb5204f7b560975f8aa3875c72fd41c21d081b3d08ee5e2780e428e3f9490e071 but produced 6df353613c95297f511a704aca7473d81f0a3d55a3ddff7514693f44aade0a1e5da7f377e2de7c2de5581089163e4c89219b0c8fabaed152423086417143994dcf7ea94742db4341ca5d1260423bf16ccdc6c7421d495ae625057c5938830fb271625a216231935ae783863c44ef62ce026831a6e9a3521db841d70b32e62bf425a159a570c8b34b338bbcafafd22689907c6ac0b05cb1d85358e0afa17cabda9c0daab0830bf5a4f17463cb125ccdd8f198664446a7ee9abb77c44bd638335b5bdb3645f284b5c3f1f673dd7f4065a2d120607af02c2a815c641d459a6eb80911e3d9a52a69116e12f965f389ed898a29f90f3447d167b26f49c9281061002f; exponent_n_minus_2: expected 8d453573f69c7de5850ac395844b3880a3489f05e36dfbfdcce5fac8b407ae9b6f4f45291373b80afe1fc42b6f43b9641b8ede67ab9d5c188778c6ac6bf6066e3b7fe4363b6c92fb4fc9f32074694371d96ae601156c32a56fc7bd7b2bf89021071d9983bcb0f903a450c61db83a9027b113fe2c04bd065b6b3fecc75fb6c370 but produced 1e95b94486869478fe49f8613f742f5457dd5838e4888cfc59771068d425f9a4efaf9feff43c51860abaed700eda0a17907eb972903318014d4ed432e14f83f46d7b68e27ec5f925d9b6c787981be4e071abfae650351e0caffd049ac5b1d33d54f3e3e22c16a22738224812e989a66b06cc16d9696bd04012a1fd406e331158",
+      "blocking": true
+    },
+    {
+      "check": "edge_cases",
+      "passed": true,
+      "detail": "8 edge cases checked, 0 failures",
+      "blocking": true
+    },
+    {
+      "check": "performance_speedup",
+      "passed": true,
+      "detail": "median throughput ratio 327.41 against a required factor of 4.00 over 4 scenarios",
+      "blocking": true
+    },
+    {
+      "check": "no_prohibited_constructs",
+      "passed": true,
+      "detail": "prohibited constructs found: none",
+      "blocking": true
+    }
+  ],
+  "duration_sec": 60.718
+}

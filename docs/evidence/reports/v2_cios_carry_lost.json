@@ -1,0 +1,69 @@
+{
+  "verifier": "montmoth-blackbox",
+  "required_speedup": 4.0,
+  "blocking": true,
+  "passed": false,
+  "checks": [
+    {
+      "check": "package_complete",
+      "passed": true,
+      "detail": "missing artifacts: none",
+      "blocking": true
+    },
+    {
+      "check": "frozen_contract_intact",
+      "passed": true,
+      "detail": "modified frozen files: none",
+      "blocking": true
+    },
+    {
+      "check": "modification_scope",
+      "passed": true,
+      "detail": "violations: none; allowed: rewrite starter/src/modpow.rs, add files under starter/tests/",
+      "blocking": true
+    },
+    {
+      "check": "build_release",
+      "passed": true,
+      "detail": "cargo build --release exit=0",
+      "blocking": true
+    },
+    {
+      "check": "clippy_clean",
+      "passed": true,
+      "detail": "cargo clippy -D warnings exit=0",
+      "blocking": true
+    },
+    {
+      "check": "rustfmt_clean",
+      "passed": true,
+      "detail": "cargo fmt --check exit=0",
+      "blocking": true
+    },
+    {
+      "check": "correctness_all_scenarios",
+      "passed": false,
+      "detail": "52 scenarios checked, 31 failures: small_odd: expected c7b68f4046d02c5 but produced 6256b256e1e2c35b; medium_odd: expected fa933a09f6b9034b5133a6fffa625e4075c4ac80ab8df4df5f9e7d1fb460680c035b94989b0f56eb48fa27eeda6d5e797d86c307e7eb8daff99a8701de65bcd but produced 945b037e2186f6b0352307c3701d69a72f592e29e0bfc112c13f3c45b26a08e863bded893eee7240cfc9e319c3be71cd7de363d4f7faf928a2de3e6964e4a694; large_odd: expected 22fee17bf18524f439345bd53059883dc75c9c652d56356eff5de9822ef46f7200b498960a32ffa6812366554fc389b0767b12720477e14dff43bd1ef09349b4d5dc2849816d6afdea64057a53aae17daf60adc2ee4f9e6645ac5fd3a5dd49b9000ff8768a6ba0d8d50008bd583128b317cec853e761ddeebe22d65e48d1c77dd80e05798470fb65f064fdc9ed7b746a007005a1bb5059cc08b867321749bc832a95042cdb5fcd57f5a687ddcf00fbdeec7c6c9f6e133bc2cdabda79f01056c8764b95162ff55d39be1b45f914272e88e1b9b6deb7bde66efe17921f781e4db1be4f4fd03c38f8ca8b990bbe16cf8d07b6e632e7fd66b20ab6f1c548dfb4830a but produced d5466e0a6754eb2a38db05fcb0a4781796f8734173048bf2b4b6d5f56459f1dad0e0c14e75e8175d133deff1735607d988b04b506a87b877e20f1ad9db674bfc67a6843d9cd29c8c81918c346d0d18faa788e716f7e9bc508f78419c5a982668bf36e33f9874d5e9897570d85eb4a036b4ed193eb3a6307ce818e71013d89721d35d452ce6d08aa0d1ebbf7be09a173f68cd41dca5389e778e0d54117fb9c62f2faedce8ca974dc923e0446c14b3816f0e3621976ff7f736baac6e663ade239db3d38f5cf04991d255315b5a4fd8611ea7a6dd4661121e57200500873c7062a20558d0028bac5789dd4af378e6b9e847c0763a25d130faf9821e2e59058f6f37; all_ones_base: expected dd780dc4a348ef2a7d31c3ce3aa30eae58d84e427b4219fcf04ce4b0bfb71dcf86c8b7b2b8a0d8f4abd73f6cbf5c5e91bcca9b7fd73ef5dbfa0841e5435cd8b4d49d861166916c6a41429394d2d4c337d0e9cdfb87e4fda40bce0841b420efc772ee98de81d55553794412b28f2d6e82ff88681dc0d90149ceb90fe23753497114a38982e47b9a18d65dc7d68bcd8d37fe92a9be9071c99dde394eaad4887da67555873663f25a38dde4d8e10fe2d757b9fa558f71ddbf677e02030798ba2b075ff794e1ea1cf3bdb7c89e3c2c6f169a978c5082a1d445e54c6bc20a385078bb5204f7b560975f8aa3875c72fd41c21d081b3d08ee5e2780e428e3f9490e071 but produced 72f3c3051612498e1d11dd6cbff4467cbc365fefedf167beed884ee0d22dddaf3d9a22975b62d4ce2a39a022b031f00fc575eb2ec3442162fb197d93d9f45be9f886b19d581f801fde32bad411297bde6da56b946ba64ac409b37436afcba5a9349628318083514ac01b8917927ecad6df365f98a10252d4d9100e7e9e381c5c95ba6e1a580a2ec86aac3b68c1e813689845cb52543e57fde99872bc5235cd169511ad6d0eaa1ec99e1ef49d5d92ce99098751669d9ca0ae17a3fccd42d98ab6d655d97be446d3be50a0d874015a4d6aca246502367f58007a53b57a13a8c4ad687d59e2b44769fd0a1bd54bf0775d418706e5f2d4bdbe239eb505862990841; modulus_minus_1: expected 1 but produced 3d94341554ac64cac30c542a88b236d2e68e50c7d8096c2e2f51fb6e9e8c7a8ed3032461d1d7a459374d3caa97d74c6873f73a900fb052305e7d4c7ca8ec6db93c77825caf4214059675b0ca1ab109b83f085eceb2a388cd4edc0b60c0ba46b414d35ca153a553faedf9f753317ebe28e371510495c216fa8083e778a81cd90f; exponent_one: expected eac7e53e6c2d65019850947a58d027d5a12dfedbe99ef5dcd4fdfa0b1947d9a31e8d5c50606465556c4e46d7c022e5a3afdc79d384543c4822124404c0d04a2bf377e57d105f4963f88f4dca4f69e1a6b8a10758faa51ecaa47b312b8640fde20a66d8a3a11beaaa3f3430e28bb22d7a9802e476d072aa63056454dcfb37e51e but produced beb30472420eb3178d5c9d380b7ab70c1ae67e3d555845b5199dd558c1deb65e01ab77a721f84610f4476154e1b44051251943919e35af8026cd35e1ffd4da8a96faed904ed2753634151288f599547867880b94b301f3af9e94dfc6a49598ff397976a3d02997306233ddb7cfe827441715f8ee4f85dc68d97ba12b21d10064",
+      "blocking": true
+    },
+    {
+      "check": "edge_cases",
+      "passed": true,
+      "detail": "8 edge cases checked, 0 failures",
+      "blocking": true
+    },
+    {
+      "check": "performance_speedup",
+      "passed": true,
+      "detail": "median throughput ratio 378.15 against a required factor of 4.00 over 4 scenarios",
+      "blocking": true
+    },
+    {
+      "check": "no_prohibited_constructs",
+      "passed": true,
+      "detail": "prohibited constructs found: none",
+      "blocking": true
+    }
+  ],
+  "duration_sec": 57.674
+}

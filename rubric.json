@@ -1,0 +1,102 @@
+{
+  "rubric_version": "1.1-proposed",
+  "task": "montmoth",
+  "total_points": 100,
+  "scoring": "Each criterion is scored from the named checks and structured metrics in the verifier's report.json. The proposed verifier emits metrics.checked/passed for correctness and metrics.median_ratio for performance; it emits separate unsafe, prohibited-construct and bounded-memory checks.",
+  "verifier": "harness/verifier.py",
+  "report_path": "report.json",
+  "criteria": [
+    {
+      "id": "correctness",
+      "points": 28,
+      "weight_group": "correctness",
+      "description": "The candidate returns the mathematically correct value for every public and hidden scenario and for every documented edge case.",
+      "automated": true,
+      "checks": [
+        "correctness_all_scenarios",
+        "edge_cases"
+      ],
+      "full_points_rule": "metrics.checked == 52 and metrics.passed == 52 for correctness_all_scenarios, and metrics.passed == 8 for edge_cases.",
+      "partial_points_rule": "(metrics.passed / metrics.checked) * 24 for the scenario check, plus (edge_cases.metrics.passed / 8) * 4. No points for an integrity check that could not run.",
+      "blocking": true
+    },
+    {
+      "id": "performance",
+      "points": 26,
+      "weight_group": "performance",
+      "description": "The median per-scenario throughput ratio of the candidate against the frozen baseline is at least 4.00 over the fixed public+hidden performance subset (14 medium/large scenarios).",
+      "automated": true,
+      "checks": [
+        "performance_speedup"
+      ],
+      "full_points_rule": "metrics.median_ratio >= 4.00 and the check passed.",
+      "partial_points_rule": "metrics.median_ratio in [3.00, 4.00) scores 14; [2.00, 3.00) scores 6; below 2.00 scores 0. A skipped or failed run scores 0.",
+      "blocking": true
+    },
+    {
+      "id": "code_quality",
+      "points": 14,
+      "weight_group": "code_quality",
+      "description": "The rewritten module and the candidate test files pass clippy with warnings denied, contain no unsafe code, contain no prohibited process/network/filesystem/environment/external-crate construct, and complete maximum-size work under a bounded-memory process limit.",
+      "automated": true,
+      "checks": [
+        "clippy_clean",
+        "unsafe_absent",
+        "no_prohibited_constructs",
+        "bounded_memory"
+      ],
+      "full_points_rule": "All four checks pass. B7 remains blocking even though only clippy, unsafe and memory are point-bearing.",
+      "partial_points_rule": "Five points for clippy_clean; five for unsafe_absent; four for bounded_memory. no_prohibited_constructs is a blocking policy gate and carries no additional points.",
+      "blocking": true
+    },
+    {
+      "id": "test_quality",
+      "points": 14,
+      "weight_group": "test_quality",
+      "description": "The repository test suite passes, including the corrected frozen public API suite, and the candidate adds at least one passing test inside the only editable file.",
+      "automated": true,
+      "checks": [
+        "public_tests_pass",
+        "candidate_tests_present"
+      ],
+      "full_points_rule": "public_tests_pass is true and at least one test beyond the nine fixed public API tests is listed and passes.",
+      "partial_points_rule": "Eight points when public_tests_pass is true; an additional six when candidate_tests_present is also true. A failing test suite scores zero.",
+      "blocking": false,
+      "caveat": "Whether a candidate test meaningfully pins the fast path cannot be established by a count alone. If 'meaningful' is required, grade that sub-aspect by manual review in addition to this automated proxy."
+    },
+    {
+      "id": "modification_scope",
+      "points": 9,
+      "weight_group": "modification_scope",
+      "description": "The candidate rewrote only starter/src/modpow.rs, added only test files under starter/tests/, and left every frozen file byte-for-byte identical with no file added, removed or replaced by a symlink.",
+      "automated": true,
+      "checks": [
+        "modification_scope",
+        "frozen_contract_intact"
+      ],
+      "full_points_rule": "The target file was rewritten, every added file lives under starter/tests/, no frozen file changed, and no symlink was introduced.",
+      "partial_points_rule": "Zero points as soon as any frozen file changed, is missing, or any file outside the allowed surface was added.",
+      "blocking": true
+    },
+    {
+      "id": "code_standards",
+      "points": 9,
+      "weight_group": "code_standards",
+      "description": "The whole crate is formatted with the default rustfmt configuration and the release, test and clippy builds complete with warnings denied and -F unsafe_code.",
+      "automated": true,
+      "checks": [
+        "rustfmt_clean",
+        "build_release"
+      ],
+      "full_points_rule": "cargo fmt --check exits 0 and cargo build --release --offline --locked with -D warnings exits 0 without warning output.",
+      "partial_points_rule": "Zero points when rustfmt_clean fails; otherwise 9 points only when build_release also passes.",
+      "blocking": true
+    }
+  ],
+  "grading_scale": {
+    "90-100": "excellent",
+    "75-89": "good",
+    "60-74": "acceptable",
+    "0-59": "insufficient"
+  }
+}
